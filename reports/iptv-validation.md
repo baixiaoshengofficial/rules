@@ -47,3 +47,7 @@ SBS 本台 720p 经该软路由连续取流 240.001 秒，H.264 视频和 AAC �
 ## 2026-11-29 三立新闻与日本三家地面台
 
 `TwMandatory.list` 新增三立新闻台的单一 IP `125.227.210.55/32`。`JpMandatory.list` 新增日视、TBS、东京电视台各自的精确 HLS 主机。域名与 IP 在现有节点组上验证，原始路由映射见 [IPTV 清单](iptv-routing.json)。日本三路的 Referer 随主播放列表下发。[播放实测](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/priority-news-and-tokyo.md)
+
+## 2026-11-29 五个待补频道复查
+
+台湾候选经 `twl`、NHK 教育台候选经日本线路检查。澳门无现有出口，候选通过香港线路初筛。51 个候选地址均未达到主源收录条件，本轮无新增分流条目。[五台验证报告](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/five-channel-recheck.md)
