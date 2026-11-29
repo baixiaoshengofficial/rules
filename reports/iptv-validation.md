@@ -4,9 +4,9 @@
 
 原 `📺 IPTV中转` 策略组已从 INI 和 TOML 移除。软路由取流与连接记录确认 BreadTV、CGTN Rakuten 通过香港节点播放，Love Nature 4K 通过美国节点播放。CGTN Rakuten 走 `DIRECT` 时 TLS 连接超时。
 
-主播放列表 150 条公网线路的入口与已观察到的媒体主机均覆盖，共 116 条精确域名和 11 条单一 IP 规则。局域网组播通过第一层局域网规则优先匹配。[线路与规则映射](iptv-routing.json)
+主播放列表 151 条公网线路的入口与已观察到的媒体主机均覆盖，共 117 条精确域名和 11 条单一 IP 规则。局域网组播通过第一层局域网规则优先匹配。[线路与规则映射](iptv-routing.json)
 
-离线检查通过。Subconverter 转换的 INI 与 TOML 输出相同，均未生成旧中转策略组。Mihomo 通过 966 次 TCP/UDP 路由探测，两份配置均验证了 127 个不同 IPTV 主机或 IP 的策略命中。[路由验证记录](iptv-engine-routes.json)
+离线检查通过。Subconverter 转换的 INI 与 TOML 输出相同，均未生成旧中转策略组。Mihomo 通过 968 次 TCP/UDP 路由探测，两份配置均验证了 128 个不同 IPTV 主机或 IP 的策略命中。[路由验证记录](iptv-engine-routes.json)
 
 家庭网关现有节点的 HTTP 初查中，澳视澳门、澳门资讯、客家电视台、EBS 1TV 和 NBC News NOW 的入口在对应节点上返回 HTTP 200，直连对照未通过。13 条新增线路在当前家庭网络通过两轮媒体解码和人工画面核对。新规则在隔离实例验证，家庭网关要在更新订阅并重载后才会用上这份规则。HTTP 初查只探测入口响应。[补源、画面与地区探测记录](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/country-expansion.md)
 
@@ -51,3 +51,7 @@ SBS 本台 720p 经该软路由连续取流 240.001 秒，H.264 视频和 AAC �
 ## 2026-11-29 五个待补频道复查
 
 台湾候选经 `twl`、NHK 教育台候选经日本线路检查。澳门无现有出口，候选通过香港线路初筛。51 个候选地址均未达到主源收录条件，本轮无新增分流条目。[五台验证报告](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/five-channel-recheck.md)
+
+## 2026-11-29 澳门莲花卫视官网直链
+
+`HkMandatory.list` 新增精确域名 `play-sh-qudao.quklive.com`，覆盖官网 HLS 清单和 HLS 分片。两条香港线路均连续取流约 3 分钟并通过 1080p 画面核对与全段音视频解码。路由映射仅记录播放地址的域名和路径，官网签名随主播放列表下发。[播放实测](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/lotus-direct.md)

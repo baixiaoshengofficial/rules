@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-11-29T12:06:19+08:00",
+  "verified_at": "2026-11-29T15:45:27+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
-  "public_streams": 150,
-  "previous_public_streams": 146,
-  "new_public_streams": 4,
-  "exact_domain_rules": 116,
+  "public_streams": 151,
+  "previous_public_streams": 150,
+  "new_public_streams": 1,
+  "exact_domain_rules": 117,
   "single_ip_rules": 11,
   "scope": "入口、已观察到的媒体主机与规则匹配。更新订阅并重载后应用到家庭路由。",
   "streams": [
@@ -1813,6 +1813,18 @@
           "policy": "🇯🇵 日本节点"
         }
       ]
+    },
+    {
+      "channel": "澳门莲花卫视HD [官方CDN]",
+      "url": "https://play-sh-qudao.quklive.com/live/1793853943346050.m3u8",
+      "url_query_omitted": true,
+      "latest_media_status": "passed",
+      "hosts": [
+        {
+          "host": "play-sh-qudao.quklive.com",
+          "policy": "🇭🇰 香港节点"
+        }
+      ]
     }
   ],
   "rules": [
@@ -1999,6 +2011,12 @@
     {
       "kind": "DOMAIN",
       "value": "h5cdn3.kylintv.tv",
+      "policy": "🇭🇰 香港节点",
+      "file": "HkMandatory.list"
+    },
+    {
+      "kind": "DOMAIN",
+      "value": "play-sh-qudao.quklive.com",
       "policy": "🇭🇰 香港节点",
       "file": "HkMandatory.list"
     },

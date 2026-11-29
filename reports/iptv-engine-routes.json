@@ -1,8 +1,8 @@
 {
   "mihomo": "v1.19.34",
   "subconverter": "v0.9.0-a0d4eab",
-  "full_suite_route_probes": 966,
-  "unique_iptv_targets_per_config": 127,
+  "full_suite_route_probes": 968,
+  "unique_iptv_targets_per_config": 128,
   "scope": "真实转换器及 Mihomo 隔离测试，出口为本地测试接收端。",
   "routes": {
     "ini": [
@@ -1021,6 +1021,14 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-29T12:04:33.232079000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55321 --> 125.227.210.55:443 match IPCIDR(125.227.210.55/32) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "play-sh-qudao.quklive.com",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 香港节点",
+        "evidence": "time=\"2026-11-29T15:42:53.991328000+08:00\" level=info msg=\"[TCP] 127.0.0.1:60259 --> play-sh-qudao.quklive.com:443 match Domain(play-sh-qudao.quklive.com) using 🇭🇰 香港节点[HK-01]\""
       }
     ],
     "toml": [
@@ -2039,6 +2047,14 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-29T12:05:02.511905000+08:00\" level=info msg=\"[TCP] 127.0.0.1:56372 --> 125.227.210.55:443 match IPCIDR(125.227.210.55/32) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "play-sh-qudao.quklive.com",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 香港节点",
+        "evidence": "time=\"2026-11-29T15:43:23.214918000+08:00\" level=info msg=\"[TCP] 127.0.0.1:61312 --> play-sh-qudao.quklive.com:443 match Domain(play-sh-qudao.quklive.com) using 🇭🇰 香港节点[HK-01]\""
       }
     ]
   }

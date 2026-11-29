@@ -1145,3 +1145,6 @@ DOMAIN,ch77-live-stream.hoy.tv
 # 2026-11-26 主流台补源的入口及媒体主机。
 IP-CIDR,43.152.224.209/32,no-resolve
 DOMAIN,h5cdn3.kylintv.tv
+
+# 澳门莲花卫视官网 HLS 清单及媒体分片。
+DOMAIN,play-sh-qudao.quklive.com
