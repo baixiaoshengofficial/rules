@@ -1,11 +1,11 @@
 {
-  "verified_at": "2026-11-28T11:40:08+08:00",
+  "verified_at": "2026-11-29T12:06:19+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
-  "public_streams": 146,
-  "previous_public_streams": 143,
-  "new_public_streams": 3,
-  "exact_domain_rules": 113,
-  "single_ip_rules": 10,
+  "public_streams": 150,
+  "previous_public_streams": 146,
+  "new_public_streams": 4,
+  "exact_domain_rules": 116,
+  "single_ip_rules": 11,
   "scope": "入口、已观察到的媒体主机与规则匹配。更新订阅并重载后应用到家庭路由。",
   "streams": [
     {
@@ -1769,6 +1769,50 @@
           "policy": "🇯🇵 日本节点"
         }
       ]
+    },
+    {
+      "channel": "三立新闻台HD [公网中转]",
+      "url": "http://125.227.210.55:3022/VideoInput/play.ts",
+      "latest_media_status": "passed",
+      "hosts": [
+        {
+          "host": "125.227.210.55",
+          "policy": "🇭🇰 台湾节点"
+        }
+      ]
+    },
+    {
+      "channel": "日本电视台 NTV [公网中转]",
+      "url": "https://ntv5.mov3.co/hls/ntv.m3u8",
+      "latest_media_status": "passed",
+      "hosts": [
+        {
+          "host": "ntv5.mov3.co",
+          "policy": "🇯🇵 日本节点"
+        }
+      ]
+    },
+    {
+      "channel": "TBS 电视台 [公网中转]",
+      "url": "https://tbs5.mov3.co/hls/tbs.m3u8",
+      "latest_media_status": "passed",
+      "hosts": [
+        {
+          "host": "tbs5.mov3.co",
+          "policy": "🇯🇵 日本节点"
+        }
+      ]
+    },
+    {
+      "channel": "东京电视台 [公网中转]",
+      "url": "https://tvtokyo.mov3.co/hls/tvtokyo.m3u8",
+      "latest_media_status": "passed",
+      "hosts": [
+        {
+          "host": "tvtokyo.mov3.co",
+          "policy": "🇯🇵 日本节点"
+        }
+      ]
     }
   ],
   "rules": [
@@ -2025,6 +2069,24 @@
       "file": "JpMandatory.list"
     },
     {
+      "kind": "DOMAIN",
+      "value": "ntv5.mov3.co",
+      "policy": "🇯🇵 日本节点",
+      "file": "JpMandatory.list"
+    },
+    {
+      "kind": "DOMAIN",
+      "value": "tbs5.mov3.co",
+      "policy": "🇯🇵 日本节点",
+      "file": "JpMandatory.list"
+    },
+    {
+      "kind": "DOMAIN",
+      "value": "tvtokyo.mov3.co",
+      "policy": "🇯🇵 日本节点",
+      "file": "JpMandatory.list"
+    },
+    {
       "kind": "IP-CIDR",
       "value": "38.64.72.148/32",
       "policy": "🇭🇰 台湾节点",
@@ -2087,6 +2149,12 @@
     {
       "kind": "DOMAIN",
       "value": "mobile.ccdntech.com",
+      "policy": "🇭🇰 台湾节点",
+      "file": "TwMandatory.list"
+    },
+    {
+      "kind": "IP-CIDR",
+      "value": "125.227.210.55/32",
       "policy": "🇭🇰 台湾节点",
       "file": "TwMandatory.list"
     },

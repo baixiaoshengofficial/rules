@@ -1,8 +1,8 @@
 {
   "mihomo": "v1.19.34",
   "subconverter": "v0.9.0-a0d4eab",
-  "full_suite_route_probes": 958,
-  "unique_iptv_targets_per_config": 123,
+  "full_suite_route_probes": 966,
+  "unique_iptv_targets_per_config": 127,
   "scope": "真实转换器及 Mihomo 隔离测试，出口为本地测试接收端。",
   "routes": {
     "ini": [
@@ -989,6 +989,38 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-28T11:39:56.248742000+08:00\" level=info msg=\"[TCP] 127.0.0.1:62032 --> mobile.ccdntech.com:443 match Domain(mobile.ccdntech.com) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "ntv5.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:04:32.447810000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55293 --> ntv5.mov3.co:443 match Domain(ntv5.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "tbs5.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:04:32.504523000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55295 --> tbs5.mov3.co:443 match Domain(tbs5.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "tvtokyo.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:04:32.556968000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55297 --> tvtokyo.mov3.co:443 match Domain(tvtokyo.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "125.227.210.55",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 台湾节点",
+        "evidence": "time=\"2026-11-29T12:04:33.232079000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55321 --> 125.227.210.55:443 match IPCIDR(125.227.210.55/32) using 🇭🇰 台湾节点[TW-01]\""
       }
     ],
     "toml": [
@@ -1975,6 +2007,38 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-28T11:40:25.425393000+08:00\" level=info msg=\"[TCP] 127.0.0.1:63067 --> mobile.ccdntech.com:443 match Domain(mobile.ccdntech.com) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "ntv5.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:05:01.714537000+08:00\" level=info msg=\"[TCP] 127.0.0.1:56344 --> ntv5.mov3.co:443 match Domain(ntv5.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "tbs5.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:05:01.771250000+08:00\" level=info msg=\"[TCP] 127.0.0.1:56346 --> tbs5.mov3.co:443 match Domain(tbs5.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "tvtokyo.mov3.co",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-29T12:05:01.826218000+08:00\" level=info msg=\"[TCP] 127.0.0.1:56348 --> tvtokyo.mov3.co:443 match Domain(tvtokyo.mov3.co) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "125.227.210.55",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 台湾节点",
+        "evidence": "time=\"2026-11-29T12:05:02.511905000+08:00\" level=info msg=\"[TCP] 127.0.0.1:56372 --> 125.227.210.55:443 match IPCIDR(125.227.210.55/32) using 🇭🇰 台湾节点[TW-01]\""
       }
     ]
   }

@@ -19,3 +19,8 @@ DOMAIN,tv-stream-test.daydreamer-json.cc
 DOMAIN,amg01287-rakutentvjapan-anime5-cmaf-rakutenjp-x4dre.amagi.tv
 DOMAIN,cdn-apne1.tsv2.amagi.tv
 DOMAIN,livetv.fastv.jp
+
+# 2026-11-29 日视、TBS、东京电视台的 HLS 入口及分片主机。
+DOMAIN,ntv5.mov3.co
+DOMAIN,tbs5.mov3.co
+DOMAIN,tvtokyo.mov3.co
