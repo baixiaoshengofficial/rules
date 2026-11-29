@@ -1,8 +1,8 @@
 {
   "mihomo": "v1.19.34",
   "subconverter": "v0.9.0-a0d4eab",
-  "full_suite_route_probes": 968,
-  "unique_iptv_targets_per_config": 128,
+  "full_suite_route_probes": 984,
+  "unique_iptv_targets_per_config": 136,
   "scope": "真实转换器及 Mihomo 隔离测试，出口为本地测试接收端。",
   "routes": {
     "ini": [
@@ -1029,6 +1029,70 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 香港节点",
         "evidence": "time=\"2026-11-29T15:42:53.991328000+08:00\" level=info msg=\"[TCP] 127.0.0.1:60259 --> play-sh-qudao.quklive.com:443 match Domain(play-sh-qudao.quklive.com) using 🇭🇰 香港节点[HK-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "cdn.pishow.tv",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-30T01:01:25.086276000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51480 --> cdn.pishow.tv:443 match Domain(cdn.pishow.tv) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d1bl6tskrpq9ze.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.706241000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51664 --> d1bl6tskrpq9ze.cloudfront.net:443 match Domain(d1bl6tskrpq9ze.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d1kx9y4yhe8h6h.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.760245000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51666 --> d1kx9y4yhe8h6h.cloudfront.net:443 match Domain(d1kx9y4yhe8h6h.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d2ferbiwcx1539.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.811218000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51668 --> d2ferbiwcx1539.cloudfront.net:443 match Domain(d2ferbiwcx1539.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.871924000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51672 --> lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com:443 match Domain(lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-hum8cczphcrpf.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.927193000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51675 --> pb-hum8cczphcrpf.akamaized.net:443 match Domain(pb-hum8cczphcrpf.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-k5p02dtnr2162.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:29.983816000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51677 --> pb-k5p02dtnr2162.akamaized.net:443 match Domain(pb-k5p02dtnr2162.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-syzbb4sicfx4g.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:30.041628000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51679 --> pb-syzbb4sicfx4g.akamaized.net:443 match Domain(pb-syzbb4sicfx4g.akamaized.net) using 🇺🇲 美国节点[US-01]\""
       }
     ],
     "toml": [
@@ -2055,6 +2119,70 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 香港节点",
         "evidence": "time=\"2026-11-29T15:43:23.214918000+08:00\" level=info msg=\"[TCP] 127.0.0.1:61312 --> play-sh-qudao.quklive.com:443 match Domain(play-sh-qudao.quklive.com) using 🇭🇰 香港节点[HK-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "cdn.pishow.tv",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇯🇵 日本节点",
+        "evidence": "time=\"2026-11-30T01:01:54.508479000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52562 --> cdn.pishow.tv:443 match Domain(cdn.pishow.tv) using 🇯🇵 日本节点[JP-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d1bl6tskrpq9ze.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.159715000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52728 --> d1bl6tskrpq9ze.cloudfront.net:443 match Domain(d1bl6tskrpq9ze.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d1kx9y4yhe8h6h.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.216714000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52730 --> d1kx9y4yhe8h6h.cloudfront.net:443 match Domain(d1kx9y4yhe8h6h.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "d2ferbiwcx1539.cloudfront.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.270371000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52732 --> d2ferbiwcx1539.cloudfront.net:443 match Domain(d2ferbiwcx1539.cloudfront.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.325059000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52734 --> lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com:443 match Domain(lgeu-xumoent-nbcnn-hhq2u.fast.nbcuni.com) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-hum8cczphcrpf.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.378185000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52736 --> pb-hum8cczphcrpf.akamaized.net:443 match Domain(pb-hum8cczphcrpf.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-k5p02dtnr2162.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.434922000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52738 --> pb-k5p02dtnr2162.akamaized.net:443 match Domain(pb-k5p02dtnr2162.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "pb-syzbb4sicfx4g.akamaized.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇺🇲 美国节点",
+        "evidence": "time=\"2026-11-30T01:01:59.491925000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52740 --> pb-syzbb4sicfx4g.akamaized.net:443 match Domain(pb-syzbb4sicfx4g.akamaized.net) using 🇺🇲 美国节点[US-01]\""
       }
     ]
   }

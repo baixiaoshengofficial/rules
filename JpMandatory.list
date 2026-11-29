@@ -24,3 +24,6 @@ DOMAIN,livetv.fastv.jp
 DOMAIN,ntv5.mov3.co
 DOMAIN,tbs5.mov3.co
 DOMAIN,tvtokyo.mov3.co
+
+# 2026-11-30 公网频道连续播放替代源。
+DOMAIN,cdn.pishow.tv
