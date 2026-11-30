@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-11-30T01:02:13+08:00",
+  "verified_at": "2026-11-30T14:34:22+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
   "public_streams": 151,
   "previous_public_streams": 151,
   "new_public_streams": 0,
-  "exact_domain_rules": 125,
+  "exact_domain_rules": 126,
   "single_ip_rules": 11,
   "scope": "入口、已观察到的媒体主机与规则匹配。更新订阅并重载后应用到家庭路由。",
   "streams": [
@@ -708,8 +708,8 @@
       ]
     },
     {
-      "channel": "人间卫视",
-      "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
+      "channel": "人间卫视HD [公网]",
+      "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -1203,55 +1203,55 @@
     },
     {
       "channel": "台视主频HD [公网中转]",
-      "url": "http://211.72.174.95:8112/0.ts",
+      "url": "http://211-72-174-95.hinet-ip.hinet.net:8112/0.ts",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "211.72.174.95",
+          "host": "211-72-174-95.hinet-ip.hinet.net",
           "policy": "🇭🇰 台湾节点"
         }
       ]
     },
     {
       "channel": "中视主频HD [公网中转]",
-      "url": "http://211.72.174.95:8113/0.ts",
+      "url": "http://211-72-174-95.hinet-ip.hinet.net:8113/0.ts",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "211.72.174.95",
+          "host": "211-72-174-95.hinet-ip.hinet.net",
           "policy": "🇭🇰 台湾节点"
         }
       ]
     },
     {
       "channel": "华视主频HD [公网中转]",
-      "url": "http://211.72.174.95:8114/0.ts",
+      "url": "http://211-72-174-95.hinet-ip.hinet.net:8114/0.ts",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "211.72.174.95",
+          "host": "211-72-174-95.hinet-ip.hinet.net",
           "policy": "🇭🇰 台湾节点"
         }
       ]
     },
     {
       "channel": "民视主频HD [公网中转]",
-      "url": "http://211.72.174.95:8115/0.ts",
+      "url": "http://211-72-174-95.hinet-ip.hinet.net:8115/0.ts",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "211.72.174.95",
+          "host": "211-72-174-95.hinet-ip.hinet.net",
           "policy": "🇭🇰 台湾节点"
         }
       ]
     },
     {
       "channel": "公视主频HD [公网中转]",
-      "url": "http://211.72.174.95:8116/0.ts",
+      "url": "http://211-72-174-95.hinet-ip.hinet.net:8116/0.ts",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "211.72.174.95",
+          "host": "211-72-174-95.hinet-ip.hinet.net",
           "policy": "🇭🇰 台湾节点"
         }
       ]
@@ -2160,6 +2160,12 @@
     },
     {
       "kind": "DOMAIN",
+      "value": "211-72-174-95.hinet-ip.hinet.net",
+      "policy": "🇭🇰 台湾节点",
+      "file": "TwMandatory.list"
+    },
+    {
+      "kind": "DOMAIN",
       "value": "amdlive-ch01-ctnd-com.akamaized.net",
       "policy": "🇰🇷 韩国节点",
       "file": "KrMandatory.list"
@@ -2621,5 +2627,5 @@
       "file": "USMandatory.list"
     }
   ],
-  "replaced_public_streams": 32
+  "replaced_public_streams": 6
 }

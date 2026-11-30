@@ -1,8 +1,8 @@
 {
   "mihomo": "v1.19.34",
   "subconverter": "v0.9.0-a0d4eab",
-  "full_suite_route_probes": 984,
-  "unique_iptv_targets_per_config": 136,
+  "full_suite_route_probes": 986,
+  "unique_iptv_targets_per_config": 137,
   "scope": "真实转换器及 Mihomo 隔离测试，出口为本地测试接收端。",
   "routes": {
     "ini": [
@@ -1093,6 +1093,14 @@
         "expected_provider": null,
         "expected_group": "🇺🇲 美国节点",
         "evidence": "time=\"2026-11-30T01:01:30.041628000+08:00\" level=info msg=\"[TCP] 127.0.0.1:51679 --> pb-syzbb4sicfx4g.akamaized.net:443 match Domain(pb-syzbb4sicfx4g.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "211-72-174-95.hinet-ip.hinet.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 台湾节点",
+        "evidence": "time=\"2026-11-30T14:34:47.783151000+08:00\" level=info msg=\"[TCP] 127.0.0.1:58248 --> 211-72-174-95.hinet-ip.hinet.net:443 match Domain(211-72-174-95.hinet-ip.hinet.net) using 🇭🇰 台湾节点[TW-01]\""
       }
     ],
     "toml": [
@@ -2183,6 +2191,14 @@
         "expected_provider": null,
         "expected_group": "🇺🇲 美国节点",
         "evidence": "time=\"2026-11-30T01:01:59.491925000+08:00\" level=info msg=\"[TCP] 127.0.0.1:52740 --> pb-syzbb4sicfx4g.akamaized.net:443 match Domain(pb-syzbb4sicfx4g.akamaized.net) using 🇺🇲 美国节点[US-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "211-72-174-95.hinet-ip.hinet.net",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇭🇰 台湾节点",
+        "evidence": "time=\"2026-11-30T14:35:16.421491000+08:00\" level=info msg=\"[TCP] 127.0.0.1:59333 --> 211-72-174-95.hinet-ip.hinet.net:443 match Domain(211-72-174-95.hinet-ip.hinet.net) using 🇭🇰 台湾节点[TW-01]\""
       }
     ]
   }
