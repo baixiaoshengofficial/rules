@@ -34,6 +34,7 @@ from test_rules import (NEGATIVE, POSITIVE, REGION_MEMBERS, ROOT, rules,
                         IPTV_POLICIES, iptv_rules)
 
 OWNER = "https://raw.githubusercontent.com/baixiaoshengofficial/rules/main/"
+REGION_BALANCE = {'🇭🇰 香港节点': '🇭🇰 香港均衡', '🇭🇰 台湾节点': '🇭🇰 TW均衡', '🇯🇵 日本节点': '🇯🇵 日本均衡', '🇸🇬 新加坡节点': '🇸🇬 SG均衡'}
 GOOGLE_EXCEPTIONS = ["dl.google.com", "dl.l.google.com", "time.google.com"]
 DIRECT_EXCEPTIONS = GOOGLE_EXCEPTIONS + [
     "ddxq.mobi", "api.ddxq.mobi", "time.apple.com", "time.asia.apple.com",
@@ -144,6 +145,12 @@ def check_conversion(document):
     assert "📺 IPTV中转" not in groups
     for name, members in REGION_MEMBERS.items():
         group = groups[name]
+        if name in REGION_BALANCE:
+            fallback = name.replace("节点", "故转")
+            assert group["type"] == "select"
+            assert group["proxies"] == [fallback, REGION_BALANCE[name]], group
+            assert groups[REGION_BALANCE[name]]["proxies"] == members
+            group = groups[fallback]
         assert group["type"] == "fallback", group
         assert group["interval"] == 60, group
         assert group["proxies"] == members + ["REJECT"], group
@@ -229,7 +236,7 @@ def fallback_checks(document, mihomo, directory):
     work = directory / "fallback"
     work.mkdir(exist_ok=True)
     group = copy.deepcopy(next(g for g in document["proxy-groups"]
-                               if g["name"] == "🇭🇰 香港节点"))
+                               if g["name"] == "🇭🇰 香港故转"))
     members = group["proxies"][:2]
     mixed, controller = free_port(), free_port()
     with Sink(("127.0.0.1", 0), HealthProxyHandler) as first, \
@@ -538,6 +545,8 @@ def main():
                                 names=["LOCAL-ONLY"])
                 groups = {g["name"]: g for g in empty["proxy-groups"]}
                 for name in (*REGION_MEMBERS, "🏡 家宽节点"):
+                    if name in REGION_BALANCE:
+                        name = groups[name]["proxies"][0]
                     assert groups[name]["proxies"] == ["REJECT"], groups[name]
             print("Subconverter:", fetch(args.subconverter_url.rstrip("/") + "/version").decode().strip())
             fallback_checks(documents["ini"], args.mihomo, directory)

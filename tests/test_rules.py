@@ -332,8 +332,8 @@ class RuleTests(unittest.TestCase):
         self.assertFalse(any("jokerknight" in s or "GEOIP,!CN" in s for s in sources))
         self.assertEqual(sources[-2:], ["[]GEOIP,CN,no-resolve", "[]FINAL"])
         groups = {g["name"]: g for g in config["custom_groups"]}
-        for name in ("🇭🇰 香港节点", "🇭🇰 台湾节点", "🇯🇵 日本节点",
-                     "🇸🇬 新加坡节点", "🇺🇲 美国节点", "🌐 其他地区"):
+        for name in ("🇭🇰 香港故转", "🇭🇰 台湾故转", "🇯🇵 日本故转",
+                     "🇸🇬 新加坡故转", "🇺🇲 美国节点", "🌐 其他地区"):
             self.assertEqual(groups[name]["type"], "fallback", name)
             self.assertEqual(groups[name]["interval"], 60, name)
         self.assertEqual(groups["🐸 手动切换"]["type"], "select")
