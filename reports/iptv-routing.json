@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-30T14:34:22+08:00",
+  "verified_at": "2026-11-30T15:46:19+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
   "public_streams": 151,
   "previous_public_streams": 151,
@@ -333,8 +333,8 @@
       ]
     },
     {
-      "channel": "港台电视34",
-      "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8",
+      "channel": "港台电视34 [官方CDN]",
+      "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/stream03/streamPlaylist.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -521,8 +521,8 @@
       ]
     },
     {
-      "channel": "NHK 综合台",
-      "url": "https://tv-stream-test.daydreamer-json.cc/fe8bf835820fb530467f75a9cb761504/master.m3u8",
+      "channel": "NHK 综合台HD [公网中转]",
+      "url": "https://tv-stream-test.daydreamer-json.cc/stream/a7dc7c1d8fb53cc99f9f92e528282578/hevc_1080_high/stream.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -543,8 +543,8 @@
       ]
     },
     {
-      "channel": "Shop Channel 日本",
-      "url": "https://stream3.shopch.jp/HLS/master.m3u8",
+      "channel": "Shop Channel 日本HD [官方CDN]",
+      "url": "https://stream3.shopch.jp/httporiginlivech1/ch1.stream_1280p/chunklist.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -686,8 +686,8 @@
       ]
     },
     {
-      "channel": "CGNTV 中文台",
-      "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8",
+      "channel": "CGNTV 中文台 [公网]",
+      "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN_2.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -2627,5 +2627,5 @@
       "file": "USMandatory.list"
     }
   ],
-  "replaced_public_streams": 6
+  "replaced_public_streams": 4
 }

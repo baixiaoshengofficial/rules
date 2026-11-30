@@ -67,3 +67,9 @@ SBS 本台 720p 经该软路由连续取流 240.001 秒，H.264 视频和 AAC �
 `TwMandatory.list` 新增 1 个 HiNet 精确域名。5 条高端口入口通过运营商主机名进入家庭透明代理。隔离实例和 INI、TOML 实机探测确认新域名优先命中现有台湾组。
 
 本轮台湾线路以实际命中台湾组和连续播放至少 1 分钟为验收条件。[台湾分流实测](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/taiwan-policy-retest.md)
+
+## 2026-11-30 港澳台日韩美公网复测
+
+已核对主源 151 条公网线路。连接记录覆盖 113 个已登记入口或媒体主机（台湾 11 个、香港 22 个、日本 12 个、韩国 34 个、美国 32 个、国内直连 2 个），采集到的连接均进入预期策略组。HiNet 精确域名在家庭默认路径命中台湾组，五个台湾主频均连续播放超过 1 分钟。
+
+主源替换 4 条线路。本轮替代源所用的入口及媒体域名已有对应地区规则。 [逐频道的播放与替换结果](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/public-channel-repair-2026-11-30.md)
