@@ -292,6 +292,23 @@ def fallback_checks(document, mihomo, directory):
                 first.available.set()
                 check_delay(members[0])
                 evidence.append(route(members[0]))
+                # Select a healthy non-default member, then let periodic health
+                # checks detect its failure without selecting a replacement.
+                group_url = api + urllib.parse.quote(group["name"])
+                select = urllib.request.Request(group_url, method="PUT",
+                    data=json.dumps({"name": members[1]}).encode(),
+                    headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(select, timeout=5) as response:
+                    assert response.status == 204
+                evidence.append(route(members[1]))
+                second.available.clear()
+                def switched():
+                    # Poll with application traffic so lazy health checks stay active.
+                    with socks_request(mixed, "probe.invalid", 80) as sock:
+                        sock.sendall(b"GET / HTTP/1.1\r\nHost: probe.invalid\r\n\r\n")
+                    return json.loads(fetch(group_url))["now"] == members[0]
+                wait_for(switched)
+                evidence.append(route(members[0]))
                 (work / "routes.json").write_text(json.dumps(evidence, ensure_ascii=False,
                                                               indent=2) + "\n")
                 print("Fallback: primary → secondary on failure → primary on recovery OK")
