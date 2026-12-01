@@ -149,13 +149,10 @@ def check_conversion(document):
         assert group["type"] == "fallback", group
         assert group["interval"] == 60, group
         assert group["proxies"] == members + extra + ["REJECT"], group
-    for name in ("🇭🇰 香港均衡", "🇯🇵 日本均衡", "🇭🇰 TW均衡", "🇸🇬 SG均衡"):
+    assert not any("均衡备用" in name for name in groups)
+    for region, name in REGION_BALANCE.items():
         assert groups[name]["strategy"] == "consistent-hashing", groups[name]
-        region = next(region for region, balance in REGION_BALANCE.items() if balance == name)
-        guard = region.replace("节点", "均衡备用")
-        assert groups[name]["proxies"] == REGION_MEMBERS[region] + [guard]
-        assert groups[guard]["proxies"] == REGION_MEMBERS[region] + ["REJECT"]
-        assert "DIRECT" not in groups[name].get("proxies", []), groups[name]
+        assert groups[name]["proxies"] == REGION_MEMBERS[region], groups[name]
     assert groups["红果广告"]["proxies"] == ["REJECT"]
     assert "♻️ 自动选择" in groups["🚀 节点选择"]["proxies"]
     download = groups["📦 下载节点"]["proxies"]
@@ -566,9 +563,7 @@ def main():
                     extra = [REGION_BALANCE[name]] if name in REGION_BALANCE else []
                     assert groups[name]["proxies"] == extra + ["REJECT"], groups[name]
                     if extra:
-                        guard = name.replace("节点", "均衡备用")
-                        assert groups[extra[0]]["proxies"] == [guard]
-                        assert groups[guard]["proxies"] == ["REJECT"]
+                        assert groups[extra[0]]["proxies"] == ["DIRECT"]
             print("Subconverter:", fetch(args.subconverter_url.rstrip("/") + "/version").decode().strip())
             fallback_checks(documents["ini"], args.mihomo, directory)
             total = sum(runtime_checks(doc, args.mihomo, directory, kind)
