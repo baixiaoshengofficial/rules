@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-11-30T15:46:19+08:00",
+  "verified_at": "2026-12-01T15:40:06+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
   "public_streams": 151,
   "previous_public_streams": 151,
   "new_public_streams": 0,
-  "exact_domain_rules": 126,
+  "exact_domain_rules": 127,
   "single_ip_rules": 11,
   "scope": "入口、已观察到的媒体主机与规则匹配。更新订阅并重载后应用到家庭路由。",
   "streams": [
@@ -112,8 +112,8 @@
       ]
     },
     {
-      "channel": "港台电视31HD [官方CDN]",
-      "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+      "channel": "港台电视31 [官方CDN]",
+      "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/stream03/streamPlaylist.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -410,12 +410,12 @@
       ]
     },
     {
-      "channel": "EBS 2TV",
-      "url": "https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8",
+      "channel": "EBS 2TV [官方CDN]",
+      "url": "http://ebsonairios.ebs.co.kr/ebs2tablet500k/tablet500k/ebs2tablet500k.index.m3u8?",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "ebsonair.ebs.co.kr",
+          "host": "ebsonairios.ebs.co.kr",
           "policy": "🇰🇷 韩国节点"
         }
       ]
@@ -533,7 +533,7 @@
     },
     {
       "channel": "QVC 日本HD [公网]",
-      "url": "https://d1flvb4iqlercm.cloudfront.net/r-channel/live.m3u8",
+      "url": "https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -889,8 +889,8 @@
       ]
     },
     {
-      "channel": "Animax FREE 日本HD [公网FAST]",
-      "url": "https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8",
+      "channel": "Animax FREE 日本 [公网FAST]",
+      "url": "https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master_2.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -944,8 +944,8 @@
       ]
     },
     {
-      "channel": "九州全览HD [公网FAST]",
-      "url": "https://livetv.fastv.jp/channel_assembly/696090F573F51039B31F/master.m3u8",
+      "channel": "九州全览 [公网FAST]",
+      "url": "https://livetv.fastv.jp/channel_assembly/696090F573F51039B31F/master_2.m3u8",
       "latest_media_status": "passed",
       "hosts": [
         {
@@ -2406,6 +2406,12 @@
     },
     {
       "kind": "DOMAIN",
+      "value": "ebsonairios.ebs.co.kr",
+      "policy": "🇰🇷 韩国节点",
+      "file": "KrMandatory.list"
+    },
+    {
+      "kind": "DOMAIN",
       "value": "d8975dc3.wurl.com",
       "policy": "🇺🇲 美国节点",
       "file": "USMandatory.list"
@@ -2627,5 +2633,5 @@
       "file": "USMandatory.list"
     }
   ],
-  "replaced_public_streams": 4
+  "replaced_public_streams": 5
 }

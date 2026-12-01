@@ -1,8 +1,8 @@
 {
   "mihomo": "v1.19.34",
   "subconverter": "v0.9.0-a0d4eab",
-  "full_suite_route_probes": 986,
-  "unique_iptv_targets_per_config": 137,
+  "full_suite_route_probes": 988,
+  "unique_iptv_targets_per_config": 138,
   "scope": "真实转换器及 Mihomo 隔离测试，出口为本地测试接收端。",
   "routes": {
     "ini": [
@@ -1101,6 +1101,14 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-30T14:34:47.783151000+08:00\" level=info msg=\"[TCP] 127.0.0.1:58248 --> 211-72-174-95.hinet-ip.hinet.net:443 match Domain(211-72-174-95.hinet-ip.hinet.net) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "ebsonairios.ebs.co.kr",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇰🇷 韩国节点",
+        "evidence": "time=\"2026-12-01T15:37:37.386030000+08:00\" level=info msg=\"[TCP] 127.0.0.1:54625 --> ebsonairios.ebs.co.kr:443 match Domain(ebsonairios.ebs.co.kr) using 🇰🇷 韩国节点[KR-01]\""
       }
     ],
     "toml": [
@@ -2199,6 +2207,14 @@
         "expected_provider": null,
         "expected_group": "🇭🇰 台湾节点",
         "evidence": "time=\"2026-11-30T14:35:16.421491000+08:00\" level=info msg=\"[TCP] 127.0.0.1:59333 --> 211-72-174-95.hinet-ip.hinet.net:443 match Domain(211-72-174-95.hinet-ip.hinet.net) using 🇭🇰 台湾节点[TW-01]\""
+      },
+      {
+        "network": "tcp",
+        "host": "ebsonairios.ebs.co.kr",
+        "port": 443,
+        "expected_provider": null,
+        "expected_group": "🇰🇷 韩国节点",
+        "evidence": "time=\"2026-12-01T15:38:06.436315000+08:00\" level=info msg=\"[TCP] 127.0.0.1:55800 --> ebsonairios.ebs.co.kr:443 match Domain(ebsonairios.ebs.co.kr) using 🇰🇷 韩国节点[KR-01]\""
       }
     ]
   }
