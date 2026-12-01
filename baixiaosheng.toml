@@ -121,39 +121,24 @@ rule = ["(?i)(家宽|住宅|(^|[^A-Za-z])(ATT|HGC|HKBN|Alice|home)([^A-Za-z]|$))
 
 [[custom_groups]]
 name = "🇭🇰 香港节点"
-type = "select"
-rule = ["[]🇭🇰 香港故转", "[]🇭🇰 香港均衡"]
-
-[[custom_groups]]
-name = "🇭🇰 香港故转"
 type = "fallback"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 60
-rule = ["(?i)(香港|🇭🇰|hong[ -]?kong|(^|[^A-Za-z])HK([^A-Za-z]|$)|hkl$)", "[]REJECT"]
+rule = ["(?i)(香港|🇭🇰|hong[ -]?kong|(^|[^A-Za-z])HK([^A-Za-z]|$)|hkl$)", "[]🇭🇰 香港均衡", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇭🇰 台湾节点"
-type = "select"
-rule = ["[]🇭🇰 台湾故转", "[]🇭🇰 TW均衡"]
-
-[[custom_groups]]
-name = "🇭🇰 台湾故转"
 type = "fallback"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 60
-rule = ["(?i)(台湾|台灣|🇹🇼|taiwan|taipei|(^|[^A-Za-z])TW([^A-Za-z]|$)|twl$)", "[]REJECT"]
+rule = ["(?i)(台湾|台灣|🇹🇼|taiwan|taipei|(^|[^A-Za-z])TW([^A-Za-z]|$)|twl$)", "[]🇭🇰 TW均衡", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇯🇵 日本节点"
-type = "select"
-rule = ["[]🇯🇵 日本故转", "[]🇯🇵 日本均衡"]
-
-[[custom_groups]]
-name = "🇯🇵 日本故转"
 type = "fallback"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 60
-rule = ["(?i)(日本|🇯🇵|japan|tokyo|osaka|(^|[^A-Za-z])JP([^A-Za-z]|$)|jpl$)", "[]REJECT"]
+rule = ["(?i)(日本|🇯🇵|japan|tokyo|osaka|(^|[^A-Za-z])JP([^A-Za-z]|$)|jpl$)", "[]🇯🇵 日本均衡", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇰🇷 韩国节点"
@@ -164,15 +149,10 @@ rule = ["(?i)(韩国|韓國|南韩|南韓|🇰🇷|korea|seoul|(^|[^A-Za-z])KR([
 
 [[custom_groups]]
 name = "🇸🇬 新加坡节点"
-type = "select"
-rule = ["[]🇸🇬 新加坡故转", "[]🇸🇬 SG均衡"]
-
-[[custom_groups]]
-name = "🇸🇬 新加坡故转"
 type = "fallback"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 60
-rule = ["(?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^A-Za-z])SG([^A-Za-z]|$)|sgoracle$)", "[]REJECT"]
+rule = ["(?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^A-Za-z])SG([^A-Za-z]|$)|sgoracle$)", "[]🇸🇬 SG均衡", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇺🇲 美国节点"
@@ -194,7 +174,14 @@ type = "load-balance"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 300
 strategy = "consistent-hashing"
-rule = ["(?i)(香港|🇭🇰|hong[ -]?kong|(^|[^A-Za-z])HK([^A-Za-z]|$)|hkl$)"]
+rule = ["(?i)(香港|🇭🇰|hong[ -]?kong|(^|[^A-Za-z])HK([^A-Za-z]|$)|hkl$)", "[]🇭🇰 香港均衡备用"]
+
+[[custom_groups]]
+name = "🇭🇰 香港均衡备用"
+type = "fallback"
+url = "https://cp.cloudflare.com/generate_204"
+interval = 300
+rule = ["(?i)(香港|🇭🇰|hong[ -]?kong|(^|[^A-Za-z])HK([^A-Za-z]|$)|hkl$)", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇯🇵 日本均衡"
@@ -202,7 +189,14 @@ type = "load-balance"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 300
 strategy = "consistent-hashing"
-rule = ["(?i)(日本|🇯🇵|japan|tokyo|osaka|(^|[^A-Za-z])JP([^A-Za-z]|$)|jpl$)"]
+rule = ["(?i)(日本|🇯🇵|japan|tokyo|osaka|(^|[^A-Za-z])JP([^A-Za-z]|$)|jpl$)", "[]🇯🇵 日本均衡备用"]
+
+[[custom_groups]]
+name = "🇯🇵 日本均衡备用"
+type = "fallback"
+url = "https://cp.cloudflare.com/generate_204"
+interval = 300
+rule = ["(?i)(日本|🇯🇵|japan|tokyo|osaka|(^|[^A-Za-z])JP([^A-Za-z]|$)|jpl$)", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇭🇰 TW均衡"
@@ -210,7 +204,14 @@ type = "load-balance"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 300
 strategy = "consistent-hashing"
-rule = ["(?i)(台湾|台灣|🇹🇼|taiwan|taipei|(^|[^A-Za-z])TW([^A-Za-z]|$)|twl$)"]
+rule = ["(?i)(台湾|台灣|🇹🇼|taiwan|taipei|(^|[^A-Za-z])TW([^A-Za-z]|$)|twl$)", "[]🇭🇰 台湾均衡备用"]
+
+[[custom_groups]]
+name = "🇭🇰 台湾均衡备用"
+type = "fallback"
+url = "https://cp.cloudflare.com/generate_204"
+interval = 300
+rule = ["(?i)(台湾|台灣|🇹🇼|taiwan|taipei|(^|[^A-Za-z])TW([^A-Za-z]|$)|twl$)", "[]REJECT"]
 
 [[custom_groups]]
 name = "🇸🇬 SG均衡"
@@ -218,7 +219,14 @@ type = "load-balance"
 url = "https://cp.cloudflare.com/generate_204"
 interval = 300
 strategy = "consistent-hashing"
-rule = ["(?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^A-Za-z])SG([^A-Za-z]|$)|sgoracle$)"]
+rule = ["(?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^A-Za-z])SG([^A-Za-z]|$)|sgoracle$)", "[]🇸🇬 新加坡均衡备用"]
+
+[[custom_groups]]
+name = "🇸🇬 新加坡均衡备用"
+type = "fallback"
+url = "https://cp.cloudflare.com/generate_204"
+interval = 300
+rule = ["(?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^A-Za-z])SG([^A-Za-z]|$)|sgoracle$)", "[]REJECT"]
 
 [[custom_groups]]
 name = "♻️ 自动选择"

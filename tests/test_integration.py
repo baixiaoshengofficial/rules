@@ -145,19 +145,17 @@ def check_conversion(document):
     assert "📺 IPTV中转" not in groups
     for name, members in REGION_MEMBERS.items():
         group = groups[name]
-        if name in REGION_BALANCE:
-            fallback = name.replace("节点", "故转")
-            assert group["type"] == "select"
-            assert group["proxies"] == [fallback, REGION_BALANCE[name]], group
-            assert groups[REGION_BALANCE[name]]["proxies"] == members
-            group = groups[fallback]
+        extra = [REGION_BALANCE[name]] if name in REGION_BALANCE else []
         assert group["type"] == "fallback", group
         assert group["interval"] == 60, group
-        assert group["proxies"] == members + ["REJECT"], group
+        assert group["proxies"] == members + extra + ["REJECT"], group
     for name in ("🇭🇰 香港均衡", "🇯🇵 日本均衡", "🇭🇰 TW均衡", "🇸🇬 SG均衡"):
         assert groups[name]["strategy"] == "consistent-hashing", groups[name]
-        assert len(groups[name]["proxies"]) >= 2, groups[name]
-        assert "DIRECT" not in groups[name]["proxies"], groups[name]
+        region = next(region for region, balance in REGION_BALANCE.items() if balance == name)
+        guard = region.replace("节点", "均衡备用")
+        assert groups[name]["proxies"] == REGION_MEMBERS[region] + [guard]
+        assert groups[guard]["proxies"] == REGION_MEMBERS[region] + ["REJECT"]
+        assert "DIRECT" not in groups[name].get("proxies", []), groups[name]
     assert groups["红果广告"]["proxies"] == ["REJECT"]
     assert "♻️ 自动选择" in groups["🚀 节点选择"]["proxies"]
     download = groups["📦 下载节点"]["proxies"]
@@ -236,7 +234,7 @@ def fallback_checks(document, mihomo, directory):
     work = directory / "fallback"
     work.mkdir(exist_ok=True)
     group = copy.deepcopy(next(g for g in document["proxy-groups"]
-                               if g["name"] == "🇭🇰 香港故转"))
+                               if g["name"] == "🇭🇰 香港节点"))
     members = group["proxies"][:2]
     mixed, controller = free_port(), free_port()
     with Sink(("127.0.0.1", 0), HealthProxyHandler) as first, \
@@ -247,15 +245,18 @@ def fallback_checks(document, mihomo, directory):
             threading.Thread(target=server.serve_forever, daemon=True).start()
         # Keep the generated fallback type and ordering. Only transports and
         # health URL/interval are isolated so the test never uses real nodes.
-        group.update(proxies=members + ["REJECT"], url="http://probe.invalid/health",
-                     interval=1)
+        balance_name = REGION_BALANCE[group["name"]]
+        group.update(proxies=members + [balance_name, "REJECT"],
+                     url="http://probe.invalid/health", interval=1)
+        balance = {"name": balance_name, "type": "load-balance", "proxies": members,
+                   "strategy": "consistent-hashing", "url": group["url"], "interval": 1}
         config = {
             "mixed-port": mixed, "allow-lan": False, "mode": "rule",
             "external-controller": f"127.0.0.1:{controller}",
             "proxies": [{"name": name, "type": "socks5", "server": "127.0.0.1",
                          "port": server.server_address[1]}
                         for name, server in zip(members, (first, second))],
-            "proxy-groups": [group], "rules": ["MATCH," + group["name"]],
+            "proxy-groups": [group, balance], "rules": ["MATCH," + group["name"]],
         }
         path = work / "config.yaml"
         path.write_text(yaml.safe_dump(config, allow_unicode=True))
@@ -359,7 +360,7 @@ def runtime_checks(document, mihomo, directory, label):
         # payloads and group names remain unchanged. TEST-NET hosts prevent LAN
         # rules from masking the domain-provider checks.
         for group in document["proxy-groups"]:
-            if group["proxies"] == ["DIRECT"]:
+            if group.get("proxies") == ["DIRECT"]:
                 group["proxies"] = [document["proxies"][0]["name"]]
         fixture_hosts = [host for hosts in NEGATIVE.values() for host in hosts]
         fixture_hosts += [host for hosts in POSITIVE.values() for host in hosts]
@@ -562,9 +563,12 @@ def main():
                                 names=["LOCAL-ONLY"])
                 groups = {g["name"]: g for g in empty["proxy-groups"]}
                 for name in (*REGION_MEMBERS, "🏡 家宽节点"):
-                    if name in REGION_BALANCE:
-                        name = groups[name]["proxies"][0]
-                    assert groups[name]["proxies"] == ["REJECT"], groups[name]
+                    extra = [REGION_BALANCE[name]] if name in REGION_BALANCE else []
+                    assert groups[name]["proxies"] == extra + ["REJECT"], groups[name]
+                    if extra:
+                        guard = name.replace("节点", "均衡备用")
+                        assert groups[extra[0]]["proxies"] == [guard]
+                        assert groups[guard]["proxies"] == ["REJECT"]
             print("Subconverter:", fetch(args.subconverter_url.rstrip("/") + "/version").decode().strip())
             fallback_checks(documents["ini"], args.mihomo, directory)
             total = sum(runtime_checks(doc, args.mihomo, directory, kind)
