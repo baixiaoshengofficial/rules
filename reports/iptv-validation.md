@@ -77,3 +77,9 @@ SBS 本台 720p 经该软路由连续取流 240.001 秒，H.264 视频和 AAC �
 ## 2026-12-01 公网线路复测
 
 替换 5 条在地区节点上两轮连续播放通过的线路。EBS 2 移动端的入口和媒体分片共用 ebsonairios.ebs.co.kr，向 KrMandatory.list 新增该精确域名。其他替代源沿用现有规则。家庭默认路径采集到的 70 个已登记入口或媒体主机均命中预期策略组。 [播放和路径对照](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/public-channel-repair-2026-12-01.md)
+
+## 2026-12-01 晚间公网复测
+
+家庭默认路径采集到 70 个已登记入口或媒体主机，均命中预期策略组。EBS 2 的 ebsonairios.ebs.co.kr 已随 subscribepro 下发并在 Nikki 生效，实际进入韩国组，经 kr_oracle 取流。该源的晚间播放样本仍出现分片读取错误或缓冲耗尽。
+
+替换 1 条在地区策略组内两轮连续播放通过的线路，沿用现有精确规则。[逐频道复测记录](https://github.com/baixiaoshengofficial/shtelcomiptv/blob/main/reports/public-channel-repair-2026-12-01-evening.md)

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-01T15:40:06+08:00",
+  "verified_at": "2026-12-01T22:13:20+08:00",
   "playlist_repository": "baixiaoshengofficial/shtelcomiptv",
   "public_streams": 151,
   "previous_public_streams": 151,
@@ -139,15 +139,11 @@
     },
     {
       "channel": "凤凰卫视中文台HD [公网中转]",
-      "url": "https://cdn.qd.je/163189/fhzw",
+      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv",
       "latest_media_status": "passed",
       "hosts": [
         {
-          "host": "cdn.qd.je",
-          "policy": "🇭🇰 香港节点"
-        },
-        {
-          "host": "cdn6.cc.cd",
+          "host": "43.152.224.209",
           "policy": "🇭🇰 香港节点"
         }
       ]
@@ -2633,5 +2629,5 @@
       "file": "USMandatory.list"
     }
   ],
-  "replaced_public_streams": 5
+  "replaced_public_streams": 1
 }
