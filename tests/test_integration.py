@@ -35,6 +35,8 @@ from test_rules import (NEGATIVE, POSITIVE, REGION_MEMBERS, ROOT, rules,
 
 OWNER = "https://raw.githubusercontent.com/baixiaoshengofficial/rules/main/"
 REGION_BALANCE = {'🇭🇰 香港节点': '🇭🇰 香港均衡', '🇭🇰 台湾节点': '🇭🇰 TW均衡', '🇯🇵 日本节点': '🇯🇵 日本均衡', '🇸🇬 新加坡节点': '🇸🇬 SG均衡'}
+CUSTOM_MEDIA_HOSTS = ["emby.staryuki.com", "emby.bbqwq.com", "www.pornhub.com", "www.xvideos.com"]
+MEDIA_LOOKALIKE = "emby.staryuki.com.example.org"
 GOOGLE_EXCEPTIONS = ["dl.google.com", "dl.l.google.com", "time.google.com"]
 DIRECT_EXCEPTIONS = GOOGLE_EXCEPTIONS + [
     "ddxq.mobi", "api.ddxq.mobi", "time.apple.com", "time.asia.apple.com",
@@ -367,6 +369,7 @@ def runtime_checks(document, mihomo, directory, label):
                           "hm.baidu.com", "xdrig.com"]
         fixture_hosts += ["fast.com", "api.fast.com", "www.netflix.com",
                           "www.disneyplus.com", "disneyplus.com", "media-probe.example.org"]
+        fixture_hosts += CUSTOM_MEDIA_HOSTS + [MEDIA_LOOKALIKE, "www.xvideos.co"]
         fixture_hosts += DIRECT_EXCEPTIONS
         fixture_hosts += [row.split(",")[1] for name in IPTV_POLICIES for row in iptv_rules(name)
                           if row.startswith("DOMAIN,")]
@@ -459,6 +462,10 @@ def probe_routes(port, log, sink_port, results_path):
     for host in ("fast.com", "api.fast.com"):
         tcp(host, group="♻️ Speedtest")
     tcp("www.netflix.com", group="🎥 Netflix")
+    for host in CUSTOM_MEDIA_HOSTS:
+        tcp(host, group="🎬 国外流媒体")
+    tcp(MEDIA_LOOKALIKE, excluded_group="🎬 国外流媒体")
+    tcp("www.xvideos.co", group="🇭🇰 香港节点")
     tcp("www.disneyplus.com", group="🎬 国外流媒体")
     tcp("disneyplus.com", group="🌍 国外媒体")
     tcp("media-probe.example.org", group="🎬 国外流媒体")

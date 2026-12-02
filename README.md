@@ -34,6 +34,7 @@ Mihomo 内核；本次集成验证使用 v1.19.34。此配置不面向原版 Cla
 - 均衡组采用 `consistent-hashing`；地区筛选支持英文代码、中文和 emoji 名称。地区组默认按节点顺序故障转移；`🐸 手动切换` 用于固定单个节点。
   外部配置关闭国旗增删，保留原始节点名称；转换链接若显式传入 `emoji` / `remove_emoji` 等参数，仍可能覆盖此设置。
   地区组使用 HTTPS 每 60 秒检查节点。若订阅缺少某地区的节点，转换器可能将空均衡组补为 DIRECT，引用该均衡组的地区流量也可能直连。
+  加载生成的 Mihomo YAML 前，可运行 `python3 scripts/check_balance_groups.py config.yaml`（需要 PyYAML）。脚本列出仅含 DIRECT 的均衡组，发现时退出码为 1。
 - 默认保留 BanAD、BanProgramAD 和隐私规则；移除未使用的 AdBlock 分组及停用配置。
   如需额外启用 ACL4SSR 的 `BanEasyList.list` / `BanEasyListChina.list`，在 INI 的
   `BanEasyPrivacy.list` 后添加 `ruleset=🛑 广告拦截,<列表 URL>`，再同步 TOML。
@@ -48,7 +49,7 @@ Mihomo 内核；本次集成验证使用 v1.19.34。此配置不面向原版 Cla
 
 ## 自定义国外流媒体例外
 
-在 [ForeignStreaming.list](ForeignStreaming.list) 中用 `DOMAIN` 指定单个主机，用 `DOMAIN-SUFFIX` 指定域名及其子域。文件初始仅含注释。发布列表、更新订阅并重载 Nikki 后，匹配的连接进入 `🎬 国外流媒体`，默认跟随 `🌍 国外媒体`，也可在面板中单独选择地区或家宽。
+在 [ForeignStreaming.list](ForeignStreaming.list) 中用 `DOMAIN` 指定单个主机，用 `DOMAIN-SUFFIX` 指定域名及其子域。两个 Emby 入口按完整主机名匹配。发布列表、更新订阅并重载 Nikki 后，匹配的连接进入 `🎬 国外流媒体`，默认跟随 `🌍 国外媒体`，也可在面板中单独选择地区或家宽。
 
 Netflix 和国内媒体规则先匹配，随后检查自维护列表，再检查通用国外媒体列表。同时出现在后两份列表的域名优先进入 `🎬 国外流媒体`。
 
