@@ -25,6 +25,11 @@ type = "select"
 rule = ["[]🚀 节点选择", "[]🇭🇰 香港节点", "[]🇭🇰 台湾节点", "[]🇯🇵 日本节点", "[]🇰🇷 韩国节点", "[]🇸🇬 新加坡节点", "[]🇺🇲 美国节点", "[]🌐 其他地区", "[]🏡 家宽节点", "[]🐸 手动切换", "[]DIRECT"]
 
 [[custom_groups]]
+name = "🔌 非标端口"
+type = "select"
+rule = ["[]DIRECT", "[]🚀 节点选择", ".*"]
+
+[[custom_groups]]
 name = "🤖 AI"
 type = "select"
 rule = ["[]🚀 节点选择", "[]🇭🇰 香港节点", "[]🇭🇰 台湾节点", "[]🇯🇵 日本节点", "[]🇰🇷 韩国节点", "[]🇸🇬 新加坡节点", "[]🇺🇲 美国节点", "[]🌐 其他地区", "[]🏡 家宽节点", "[]🐸 手动切换", "[]DIRECT"]
@@ -420,6 +425,10 @@ ruleset = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master
 [[rulesets]]
 group = "🎯 全球直连"
 ruleset = "[]GEOSITE,CN"
+
+[[rulesets]]
+group = "🔌 非标端口"
+ruleset = "[]DST-PORT,1024-65535"
 
 [[rulesets]]
 group = "🚀 节点选择"

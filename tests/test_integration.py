@@ -157,6 +157,10 @@ def check_conversion(document):
         assert groups[name]["proxies"] == REGION_MEMBERS[region], groups[name]
     assert groups["红果广告"]["proxies"] == ["REJECT"]
     assert "♻️ 自动选择" in groups["🚀 节点选择"]["proxies"]
+    ports = groups["🔌 非标端口"]
+    assert ports["type"] == "select"
+    assert ports["proxies"][:2] == ["DIRECT", "🚀 节点选择"]
+    assert {node["name"] for node in document["proxies"]} <= set(ports["proxies"])
     download = groups["📦 下载节点"]["proxies"]
     assert download[0] == "🚀 节点选择", download
     assert set(REGION_MEMBERS) <= set(download), download
@@ -397,6 +401,12 @@ def runtime_checks(document, mihomo, directory, label):
                     headers={"Content-Type": "application/json"}, method="PUT")
                 with urllib.request.urlopen(request, timeout=30) as response:
                     assert response.status == 204
+                select_port_group = urllib.request.Request(
+                    api + "/proxies/" + urllib.parse.quote("🔌 非标端口"),
+                    data=json.dumps({"name": document["proxies"][0]["name"]}).encode(),
+                    headers={"Content-Type": "application/json"}, method="PUT")
+                with urllib.request.urlopen(select_port_group) as response:
+                    assert response.status == 204
                 count = probe_routes(mixed, log_path, sink.server_address[1], work / "routes.json")
                 print(f"{label}: Mihomo validation OK, {count} TCP/UDP route probes OK; "
                       f"{len(document['rules'])} generated rules")
@@ -501,6 +511,9 @@ def probe_routes(port, log, sink_port, results_path):
     # Optional lists may exclude domains deliberately covered by active providers.
     for host in dict.fromkeys(host for name in expected for host in NEGATIVE[name]):
         tcp(host, target_port=sink_port)
+    for port_number in (1024, 26881, 36881, 65535):
+        tcp("203.0.113.250", group="🔌 非标端口", target_port=port_number)
+    tcp("203.0.113.250", excluded_group="🔌 非标端口", target_port=1023)
     tcp("normal-content.example.org", target_port=sink_port)
 
     # SOCKS5 UDP ASSOCIATE + actual datagrams, with TCP/443 already covered above.
@@ -521,6 +534,7 @@ def probe_routes(port, log, sink_port, results_path):
                 ("fast.com", 443, "♻️ Speedtest"),
                 ("tracker.m-team.cc", 443, "全球直连"),
                 ("ad.zijieapi.com", 443, "hongguo-ad"),
+                ("203.0.113.250", 51413, "🔌 非标端口"),
                 ("127.0.0.1", 443, "全球直连"),
         ]:
             offset = len(log.read_text())
