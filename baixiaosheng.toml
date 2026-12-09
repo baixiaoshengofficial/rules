@@ -226,6 +226,14 @@ group = "♻️ Speedtest"
 ruleset = "[]DOMAIN-SUFFIX,fast.com"
 
 [[rulesets]]
+group = "🎯 全球直连"
+ruleset = "[]DOMAIN-SUFFIX,m-team.cc"
+
+[[rulesets]]
+group = "🎯 全球直连"
+ruleset = "[]DOMAIN-SUFFIX,m-team.io"
+
+[[rulesets]]
 group = "🛑 QUIC"
 ruleset = "[]RULE-SET,quic"
 

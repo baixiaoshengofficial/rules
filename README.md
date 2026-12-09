@@ -47,6 +47,14 @@ Mihomo 内核；本次集成验证使用 v1.19.34。此配置不面向原版 Cla
 - `time.apple.com`、`time.asia.apple.com` 和 `time.windows.com` 在 Apple/Microsoft 整站规则之前明确直连。
 - Microsoft、Apple、Speedtest、Netflix、游戏和国外媒体默认跟随 `🚀 节点选择`，各组也可单独选择地区。
 
+## PT 直连
+
+下载器向 Tracker 汇报时会使用站点域名，下载和做种则会连接各个 peer 的 IP 和端口。要让同一下载器在所有 PT 站的流量直连，可在 Nikki 本机的自定义规则前部按下载器源地址设置。例如，假设下载器独占 `192.168.1.50`，则添加 `SRC-IP-CIDR,192.168.1.50/32,DIRECT`。请替换成 Mihomo 连接面板实际看到的源地址。启用 IPv6 时也要覆盖下载器的 IPv6 源地址。
+
+这条规则会直连该地址发起的所有连接。如果 Docker 下载器与其他 NAS 服务共用源地址，可给下载器分配网关可见的独立局域网 IP。验证时，让下载器重新汇报 Tracker 并建立新的 peer 连接，在面板按源地址筛选，检查两类连接是否都命中 `SrcIPCIDR` 并走 `DIRECT`。
+
+公共订阅另外覆盖了 `m-team.cc`、`m-team.io` 及其子域，在 UDP/443 和通用代理规则之前匹配。
+
 ## 自定义国外流媒体例外
 
 在 [ForeignStreaming.list](ForeignStreaming.list) 中用 `DOMAIN` 指定单个主机，用 `DOMAIN-SUFFIX` 指定域名及其子域。两个 Emby 入口按完整主机名匹配。发布列表、更新订阅并重载 Nikki 后，匹配的连接进入 `🎬 国外流媒体`，默认跟随 `🌍 国外媒体`，也可在面板中单独选择地区或家宽。

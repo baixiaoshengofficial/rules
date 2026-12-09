@@ -40,7 +40,7 @@ MEDIA_LOOKALIKE = "emby.staryuki.com.example.org"
 GOOGLE_EXCEPTIONS = ["dl.google.com", "dl.l.google.com", "time.google.com"]
 DIRECT_EXCEPTIONS = GOOGLE_EXCEPTIONS + [
     "ddxq.mobi", "api.ddxq.mobi", "time.apple.com", "time.asia.apple.com",
-    "time.windows.com",
+    "time.windows.com", "kp.m-team.cc", "tracker.m-team.cc", "api.m-team.io",
 ]
 
 
@@ -519,6 +519,7 @@ def probe_routes(port, log, sink_port, results_path):
                 ("api.openai.com", 53, "ai"),
                 ("www.tiktok.com", 443, "quic"),
                 ("fast.com", 443, "♻️ Speedtest"),
+                ("tracker.m-team.cc", 443, "全球直连"),
                 ("ad.zijieapi.com", 443, "hongguo-ad"),
                 ("127.0.0.1", 443, "全球直连"),
         ]:
