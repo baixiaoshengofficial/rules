@@ -83,4 +83,7 @@ DOMAIN-SUFFIX,gallery.vsassets.io
 DOMAIN-SUFFIX,gallerycdn.vsassets.io
 DOMAIN-SUFFIX,vscode-cdn.net
 DOMAIN-SUFFIX,vscode-unpkg.net
+DOMAIN-KEYWORD,kde
+DOMAIN-KEYWORD,gnome
+DOMAIN-KEYWORD,dl
 # dl.google.com 已由前置 UnBan 白名单直连，不重复加入。
